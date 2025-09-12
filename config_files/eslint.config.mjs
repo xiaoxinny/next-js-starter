@@ -6,6 +6,7 @@
     import globals from 'globals';
     import eslintPluginUnicorn from 'eslint-plugin-unicorn';
     import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
+    import eslintPluginN from 'eslint-plugin-n';
     import { FlatCompat } from '@eslint/eslintrc';
 
     const __filename = fileURLToPath(import.meta.url);
@@ -45,7 +46,32 @@
         },
         extends: [js.configs.recommended],
     },
-
-    // Prettier recommended
+    {
+        files: [
+        'server/**/*.{js,ts}',
+        'scripts/**/*.{js,ts}',
+        'bin/**/*.{js,ts}',
+        '**/*.{cjs,cts}'
+        ],
+        languageOptions: {
+        parser: tsParser,
+        parserOptions: {
+            ecmaVersion: 'latest',
+            sourceType: 'script',
+        },
+        globals: { ...globals.node },
+        },
+        plugins: {
+        n: eslintPluginN,
+        '@typescript-eslint': tsPlugin,
+        },
+        rules: {
+        ...eslintPluginN.configs.recommended.rules,
+        'n/no-missing-require': 'error',
+        'n/no-process-exit': 'warn',
+        'n/no-unpublished-bin': 'error',
+        'unicorn/prefer-module': 'off',
+        },
+    },
     eslintPluginPrettierRecommended,
     ];

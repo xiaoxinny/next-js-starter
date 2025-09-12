@@ -7,6 +7,7 @@
 
 # testing
 /coverage
+/.nyc_output
 
 # next.js
 /.next/
@@ -14,6 +15,13 @@
 
 # production
 /build
+
+# caches
+.eslintcache
+.turbo
+.vercel
+.pnpm-store
+.cache
 
 # misc
 .DS_Store
@@ -23,10 +31,14 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
 
 # local env files
 .env*.local
 .env
+.env.test
+.env.development
+.env.production
 
 # vercel
 .vercel
@@ -34,3 +46,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# docker
+.docker/*
+!.docker/README.md
+.dockerignore
+
+# misc
+.DS_Store

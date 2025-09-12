@@ -5,3 +5,27 @@ build/
 *.log
 .env
 .git
+
+# Next/Node outputs
+.next/
+out/
+coverage/
+.nyc_output/
+
+# Logs and caches
+logs/
+*.log
+.eslintcache
+.turbo/
+.vercel/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Env files
+.env*
+.env.*
+
+# Misc
+.DS_Store
